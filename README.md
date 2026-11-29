@@ -1,4 +1,4 @@
-# 🎯 Coding Interview Preparation Handbook
+﻿# 🎯 Coding Interview Preparation Handbook
 
 Welcome to the **Coding Interview Preparation** guide! This repository is carefully crafted to help candidates master algorithmic problem-solving and technical coding interviews through clean code, intuitive visual breakdowns, embedded animated cartoon diagrams, rigorous decision flowcharts, and exact mathematical Time & Space complexity formulations.
 
@@ -70,6 +70,10 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 48 | **Winning Lottery Ticket** | Bitmask Compression / Frequency Bucketing | $\mathcal{O}(L + 2^{2D})$ | $\mathcal{O}(2^D)$ | 🎟️ 🔟 🏆 | [📖 View Guide](docs/48-winning-lottery-ticket.md) | [`winningLotteryTicket.js`](Javascript/winningLotteryTicket.js) |
 | 49 | **Xoring Ninja** | Per-Bit Contribution / OR × 2^(n-1) | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🥷 ⊕ 🔢 | [📖 View Guide](docs/49-xoring-ninja.md) | [`xoringNinja.js`](Javascript/xoringNinja.js) |
 | 50 | **Cipher** | Sliding XOR Window / Prefix Decoding | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ | 🔐 ⊕ 🪟 | [📖 View Guide](docs/50-cipher.md) | [`cipher.js`](Javascript/cipher.js) |
+| 51 | **XOR Matrix** | Power-of-Two Jumps / Pascal's Triangle mod 2 | $\mathcal{O}(n \log m)$ | $\mathcal{O}(n)$ | 🧮 ⊕ 🚀 | [📖 View Guide](docs/51-xor-matrix.md) | [`xorMatrix.js`](Javascript/xorMatrix.js) |
+| 52 | **Super Reduced String** | Stack / Adjacent Pair Cancellation | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ | 🧵 ✂️ 🔤 | [📖 View Guide](docs/52-super-reduced-string.md) | [`superReducedString.js`](Javascript/superReducedString.js) |
+| 53 | **CamelCase** | String / Uppercase Boundary Count | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🐪 🔤 🔢 | [📖 View Guide](docs/53-camelcase.md) | [`camelcase.js`](Javascript/camelcase.js) |
+| 54 | **Strong Password** | String / Character Set & Length Check | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🔒 🛡️ 🔑 | [📖 View Guide](docs/54-strong-password.md) | [`strongPassword.js`](Javascript/strongPassword.js) |
 
 ---
 
