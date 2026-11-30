@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161e31" />
+      <stop offset="100%" stop-color="#24304f" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 800; fill: #f8fafc; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .card-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #38bdf8; }
+    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #cbd5e1; font-weight: 600; }
+    .mono { font-family: 'Courier New', monospace; font-size: 14px; fill: #facc15; font-weight: bold; }
+    .subseq-char { font-family: 'Courier New', monospace; font-size: 15px; font-weight: bold; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <rect width="920" height="420" rx="16" fill="url(#bgGrad)" />
+
+  <g transform="translate(40, 42)">
+    <text x="0" y="5" class="title">HackerRank in a String!: Greedy Subsequence Matching</text>
+    <text x="0" y="25" class="subtitle">Match target characters "hackerrank" in order &#x2022; Two pointers / Greedy scan in O(n) &#x2022; Return YES or NO</text>
+  </g>
+
+  <!-- Left Card: Subsequence Trace -->
+  <g transform="translate(40, 90)" filter="url(#shadow)">
+    <rect width="475" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">GREEDY SCAN: "haacckkerrannkk"</text>
+    <text x="24" y="52" class="subtitle">Target: 'h'-'a'-'c'-'k'-'e'-'r'-'r'-'a'-'n'-'k' (10 chars)</text>
+
+    <!-- Visual timeline of matched characters -->
+    <g transform="translate(24, 75)">
+      <!-- Letters boxes -->
+      <!-- h -->
+      <rect x="0" y="0" width="38" height="38" rx="6" fill="#3b82f6" />
+      <text x="19" y="19" class="subseq-char">h</text>
+      <!-- a -->
+      <rect x="42" y="0" width="38" height="38" rx="6" fill="#6366f1" />
+      <text x="61" y="19" class="subseq-char">a</text>
+      <!-- c -->
+      <rect x="84" y="0" width="38" height="38" rx="6" fill="#8b5cf6" />
+      <text x="103" y="19" class="subseq-char">c</text>
+      <!-- k -->
+      <rect x="126" y="0" width="38" height="38" rx="6" fill="#a855f7" />
+      <text x="145" y="19" class="subseq-char">k</text>
+      <!-- e -->
+      <rect x="168" y="0" width="38" height="38" rx="6" fill="#ec4899" />
+      <text x="187" y="19" class="subseq-char">e</text>
+      <!-- r -->
+      <rect x="210" y="0" width="38" height="38" rx="6" fill="#f43f5e" />
+      <text x="229" y="19" class="subseq-char">r</text>
+      <!-- r -->
+      <rect x="252" y="0" width="38" height="38" rx="6" fill="#f97316" />
+      <text x="271" y="19" class="subseq-char">r</text>
+      <!-- a -->
+      <rect x="294" y="0" width="38" height="38" rx="6" fill="#eab308" />
+      <text x="313" y="19" class="subseq-char">a</text>
+      <!-- n -->
+      <rect x="336" y="0" width="38" height="38" rx="6" fill="#10b981" />
+      <text x="355" y="19" class="subseq-char">n</text>
+      <!-- k -->
+      <rect x="378" y="0" width="38" height="38" rx="6" fill="#06b6d4" />
+      <text x="397" y="19" class="subseq-char">k</text>
+
+      <text x="0" y="65" class="label" fill="#94a3b8">Indices in s:</text>
+      <text x="0" y="85" class="mono" fill="#38bdf8">[0, 1, 3, 5, 7, 8, 9, 10, 12, 14]</text>
+      <text x="0" y="110" class="label" fill="#cbd5e1">Strictly increasing: p[0] &lt; p[1] &lt; ... &lt; p[9] &#x2714;</text>
+    </g>
+
+    <!-- Result -->
+    <g transform="translate(24, 222)">
+      <rect width="427" height="50" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2" />
+      <text x="14" y="22" class="label" fill="#34d399">Subsequence Match Result:</text>
+      <text x="14" y="38" class="mono">targetIndex === 10 &#x2192; YES</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Logic & Two Pointers -->
+  <g transform="translate(540, 90)" filter="url(#shadow)">
+    <rect width="340" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">GREEDY INVARIANT</text>
+    <text x="24" y="52" class="subtitle">Why greedy matching is optimal</text>
+
+    <g transform="translate(24, 75)">
+      <rect width="292" height="60" rx="8" fill="#0f172a" stroke="#38bdf8" />
+      <text x="14" y="22" class="label" fill="#38bdf8">Greedy Choice:</text>
+      <text x="14" y="44" class="label" font-size="11px">Matching the earliest occurrence leaves maximal space for the rest!</text>
+    </g>
+
+    <g transform="translate(24, 145)">
+      <rect width="292" height="60" rx="8" fill="#0f172a" stroke="#a855f7" />
+      <text x="14" y="22" class="label" fill="#c084fc">Two Pointers:</text>
+      <text x="14" y="44" class="mono">if (s[i] === target[ptr]) ptr++;</text>
+    </g>
+
+    <g transform="translate(24, 218)">
+      <rect width="292" height="54" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <text x="14" y="20" class="label" fill="#34d399">Complexity:</text>
+      <text x="14" y="38" class="mono">Time: O(n) &#x2022; Space: O(1)</text>
+    </g>
+  </g>
+</svg>

@@ -74,6 +74,10 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 52 | **Super Reduced String** | Stack / Adjacent Pair Cancellation | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ | 🧵 ✂️ 🔤 | [📖 View Guide](docs/52-super-reduced-string.md) | [`superReducedString.js`](Javascript/superReducedString.js) |
 | 53 | **CamelCase** | String / Uppercase Boundary Count | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🐪 🔤 🔢 | [📖 View Guide](docs/53-camelcase.md) | [`camelcase.js`](Javascript/camelcase.js) |
 | 54 | **Strong Password** | String / Character Set & Length Check | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🔒 🛡️ 🔑 | [📖 View Guide](docs/54-strong-password.md) | [`strongPassword.js`](Javascript/strongPassword.js) |
+| 55 | **Two Characters** | String / Pair Exhaustion & Alternation | $\mathcal{O}(|\Sigma|^2 \cdot n)$ | $\mathcal{O}(|\Sigma|)$ | 🔤 🔁 ✂️ | [📖 View Guide](docs/55-two-characters.md) | [`twoCharacters.js`](Javascript/twoCharacters.js) |
+| 56 | **Caesar Cipher** | String / Modular Arithmetic Shift | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ | 🏛️ 🔄 📜 | [📖 View Guide](docs/56-caesar-cipher.md) | [`caesarCipher.js`](Javascript/caesarCipher.js) |
+| 57 | **Mars Exploration** | String / Periodic Modulo Comparison | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🚀 🔴 📡 | [📖 View Guide](docs/57-mars-exploration.md) | [`marsExploration.js`](Javascript/marsExploration.js) |
+| 58 | **HackerRank in a String!** | Two Pointers / Greedy Subsequence Match | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🎯 🔤 🔍 | [📖 View Guide](docs/58-hackerrank-in-a-string.md) | [`hackerrankInString.js`](Javascript/hackerrankInString.js) |
 
 ---
 
