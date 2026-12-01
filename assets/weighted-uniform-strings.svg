@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161e31" />
+      <stop offset="100%" stop-color="#24304f" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 800; fill: #f8fafc; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .card-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #38bdf8; }
+    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #cbd5e1; font-weight: 600; }
+    .mono { font-family: 'Courier New', monospace; font-size: 13px; fill: #facc15; font-weight: bold; }
+    .badge { font-family: 'Courier New', monospace; font-size: 13px; font-weight: bold; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <rect width="920" height="420" rx="16" fill="url(#bgGrad)" />
+
+  <g transform="translate(40, 42)">
+    <text x="0" y="5" class="title">Weighted Uniform Strings: Contiguous Run Accumulation</text>
+    <text x="0" y="25" class="subtitle">Accumulate running weight for identical adjacent characters &#x2022; Store weights in a Set &#x2022; Answer queries in O(1)</text>
+  </g>
+
+  <!-- Left Card: Contiguous Runs -->
+  <g transform="translate(40, 90)" filter="url(#shadow)">
+    <rect width="470" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">UNIFORM RUNS: s = "abbcccdddd"</text>
+    <text x="24" y="52" class="subtitle">weight(char) = charCode - 96 ('a'=1, 'b'=2, 'c'=3, 'd'=4)</text>
+
+    <g transform="translate(24, 78)">
+      <!-- Run 'a' -->
+      <rect x="0" y="0" width="70" height="28" rx="6" fill="#3b82f6" />
+      <text x="35" y="14" class="badge">"a"</text>
+      <text x="85" y="19" class="mono" fill="#60a5fa">w = 1 &#x2192; { 1 }</text>
+
+      <!-- Run 'bb' -->
+      <rect x="0" y="40" width="70" height="28" rx="6" fill="#8b5cf6" />
+      <text x="35" y="54" class="badge">"bb"</text>
+      <text x="85" y="59" class="mono" fill="#c084fc">w = 2 &#x2192; { 2, 4 }</text>
+
+      <!-- Run 'ccc' -->
+      <rect x="0" y="80" width="70" height="28" rx="6" fill="#ec4899" />
+      <text x="35" y="94" class="badge">"ccc"</text>
+      <text x="85" y="99" class="mono" fill="#f472b6">w = 3 &#x2192; { 3, 6, 9 }</text>
+
+      <!-- Run 'dddd' -->
+      <rect x="0" y="120" width="70" height="28" rx="6" fill="#10b981" />
+      <text x="35" y="134" class="badge">"dddd"</text>
+      <text x="85" y="139" class="mono" fill="#34d399">w = 4 &#x2192; { 4, 8, 12, 16 }</text>
+    </g>
+
+    <g transform="translate(24, 232)">
+      <rect width="422" height="44" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="14" y="27" class="mono">Set U = { 1, 2, 3, 4, 6, 8, 9, 12, 16 }</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Query Lookup -->
+  <g transform="translate(535, 90)" filter="url(#shadow)">
+    <rect width="345" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">O(1) QUERY LOOKUPS</text>
+    <text x="24" y="52" class="subtitle">queries = [1, 7, 5, 4, 15]</text>
+
+    <g transform="translate(24, 78)">
+      <text x="0" y="18" class="mono">U.has(1)</text><text x="145" y="18" class="label" fill="#34d399">&#x2192; "Yes"</text>
+      <text x="0" y="48" class="mono">U.has(7)</text><text x="145" y="48" class="label" fill="#f87171">&#x2192; "No"</text>
+      <text x="0" y="78" class="mono">U.has(5)</text><text x="145" y="78" class="label" fill="#f87171">&#x2192; "No"</text>
+      <text x="0" y="108" class="mono">U.has(4)</text><text x="145" y="108" class="label" fill="#34d399">&#x2192; "Yes"</text>
+      <text x="0" y="138" class="mono">U.has(15)</text><text x="145" y="138" class="label" fill="#f87171">&#x2192; "No"</text>
+    </g>
+
+    <g transform="translate(24, 232)">
+      <rect width="297" height="44" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <text x="14" y="27" class="mono">Time: O(|s| + |q|) &#x2022; Space: O(|s|)</text>
+    </g>
+  </g>
+</svg>

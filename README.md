@@ -1,4 +1,4 @@
-﻿# 🎯 Coding Interview Preparation Handbook
+# 🎯 Coding Interview Preparation Handbook
 
 Welcome to the **Coding Interview Preparation** guide! This repository is carefully crafted to help candidates master algorithmic problem-solving and technical coding interviews through clean code, intuitive visual breakdowns, embedded animated cartoon diagrams, rigorous decision flowcharts, and exact mathematical Time & Space complexity formulations.
 
@@ -78,6 +78,8 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 56 | **Caesar Cipher** | String / Modular Arithmetic Shift | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ | 🏛️ 🔄 📜 | [📖 View Guide](docs/56-caesar-cipher.md) | [`caesarCipher.js`](Javascript/caesarCipher.js) |
 | 57 | **Mars Exploration** | String / Periodic Modulo Comparison | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🚀 🔴 📡 | [📖 View Guide](docs/57-mars-exploration.md) | [`marsExploration.js`](Javascript/marsExploration.js) |
 | 58 | **HackerRank in a String!** | Two Pointers / Greedy Subsequence Match | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🎯 🔤 🔍 | [📖 View Guide](docs/58-hackerrank-in-a-string.md) | [`hackerrankInString.js`](Javascript/hackerrankInString.js) |
+| 59 | **Pangrams** | Bitmask / 26-Letter Alphabet Check | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🦊 🔤 ✅ | [📖 View Guide](docs/59-pangrams.md) | [`pangrams.js`](Javascript/pangrams.js) |
+| 60 | **Weighted Uniform Strings** | String / Contiguous Run Weight Set | $\mathcal{O}(\|s\| + \|q\|)$ | $\mathcal{O}(\|s\| + \|q\|)$ | ⚖️ 🔤 🎯 | [📖 View Guide](docs/60-weighted-uniform-strings.md) | [`weightedUniformStrings.js`](Javascript/weightedUniformStrings.js) |
 
 ---
 
