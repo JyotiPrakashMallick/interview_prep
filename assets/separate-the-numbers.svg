@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161e31" />
+      <stop offset="100%" stop-color="#24304f" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 800; fill: #f8fafc; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .card-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #38bdf8; }
+    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #cbd5e1; font-weight: 600; }
+    .mono { font-family: 'Courier New', monospace; font-size: 13px; fill: #facc15; font-weight: bold; }
+    .num-box { font-family: 'Courier New', monospace; font-size: 15px; font-weight: bold; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <rect width="920" height="420" rx="16" fill="url(#bgGrad)" />
+
+  <g transform="translate(40, 42)">
+    <text x="0" y="5" class="title">Separate the Numbers: Prefix Length Enumeration</text>
+    <text x="0" y="25" class="subtitle">Try first number length 1 .. &#x230A;n/2&#x230B; &#x2022; Build &amp; match x, x+1, x+2, ... with BigInt &#x2022; No leading zeros</text>
+  </g>
+
+  <!-- Left Card: Example Trace -->
+  <g transform="translate(40, 90)" filter="url(#shadow)">
+    <rect width="470" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">TESTING PREFIXES: s = "99100"</text>
+    <text x="24" y="52" class="subtitle">Sequence needs &#x2265; 2 terms, so first length &#x2264; &#x230A;5 / 2&#x230B; = 2</text>
+
+    <!-- Attempt len = 1 -->
+    <g transform="translate(24, 78)">
+      <text x="0" y="16" class="label" fill="#f87171">len = 1 (x = 9):</text>
+      <rect x="130" y="0" width="44" height="28" rx="5" fill="#3b82f6" />
+      <text x="152" y="14" class="num-box">"9"</text>
+      <text x="182" y="18" class="label">&#x2192; expect "10"</text>
+      <text x="275" y="18" class="mono" fill="#f87171">s[1..] = "9100" &#x2717;</text>
+    </g>
+
+    <!-- Attempt len = 2 -->
+    <g transform="translate(24, 126)">
+      <text x="0" y="16" class="label" fill="#34d399">len = 2 (x = 99):</text>
+      <rect x="130" y="0" width="48" height="28" rx="5" fill="#10b981" />
+      <text x="154" y="14" class="num-box">"99"</text>
+      <text x="186" y="18" class="label">+</text>
+      <rect x="202" y="0" width="56" height="28" rx="5" fill="#10b981" />
+      <text x="230" y="14" class="num-box">"100"</text>
+      <text x="275" y="18" class="mono" fill="#34d399">= "99100" &#x2714;</text>
+    </g>
+
+    <!-- Invalid cases -->
+    <g transform="translate(24, 178)">
+      <text x="0" y="16" class="label" fill="#94a3b8">Edge cases:</text>
+      <text x="0" y="36" class="mono" fill="#f87171">"0102" &#x2192; starts with '0' (NO)  |  "10203" &#x2192; "02" invalid (NO)</text>
+    </g>
+
+    <g transform="translate(24, 232)">
+      <rect width="422" height="44" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2" />
+      <text x="14" y="27" class="mono">Smallest valid x found first &#x2192; "YES 99"</text>
+    </g>
+  </g>
+
+  <!-- Right Card: BigInt & Algorithm -->
+  <g transform="translate(535, 90)" filter="url(#shadow)">
+    <rect width="345" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">PRECISION &amp; COMPLEXITY</text>
+    <text x="24" y="52" class="subtitle">Why BigInt is required for |s| &#x2264; 32</text>
+
+    <g transform="translate(24, 75)">
+      <rect width="297" height="62" rx="8" fill="#0f172a" stroke="#facc15" />
+      <text x="14" y="22" class="label" fill="#facc15">1. Avoid 53-Bit Precision Loss:</text>
+      <text x="14" y="42" class="mono">x up to 10&#xB9;&#x2076; &gt; MAX_SAFE_INTEGER</text>
+    </g>
+
+    <g transform="translate(24, 148)">
+      <rect width="297" height="62" rx="8" fill="#0f172a" stroke="#38bdf8" />
+      <text x="14" y="22" class="label" fill="#38bdf8">2. Prefix Match Without Backtracking:</text>
+      <text x="14" y="42" class="mono">s.startsWith((++next).toString(), pos)</text>
+    </g>
+
+    <g transform="translate(24, 222)">
+      <rect width="297" height="54" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <text x="14" y="20" class="label" fill="#34d399">3. Complexity (n = |s| &#x2264; 32):</text>
+      <text x="14" y="38" class="mono">Time: O(n&#xB2;) &#x2022; Space: O(n)</text>
+    </g>
+  </g>
+</svg>

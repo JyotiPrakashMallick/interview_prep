@@ -80,6 +80,8 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 58 | **HackerRank in a String!** | Two Pointers / Greedy Subsequence Match | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🎯 🔤 🔍 | [📖 View Guide](docs/58-hackerrank-in-a-string.md) | [`hackerrankInString.js`](Javascript/hackerrankInString.js) |
 | 59 | **Pangrams** | Bitmask / 26-Letter Alphabet Check | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🦊 🔤 ✅ | [📖 View Guide](docs/59-pangrams.md) | [`pangrams.js`](Javascript/pangrams.js) |
 | 60 | **Weighted Uniform Strings** | String / Contiguous Run Weight Set | $\mathcal{O}(\|s\| + \|q\|)$ | $\mathcal{O}(\|s\| + \|q\|)$ | ⚖️ 🔤 🎯 | [📖 View Guide](docs/60-weighted-uniform-strings.md) | [`weightedUniformStrings.js`](Javascript/weightedUniformStrings.js) |
+| 61 | **Separate the Numbers** | String / Prefix Enumeration & BigInt | $\mathcal{O}(n^2)$ | $\mathcal{O}(n)$ | 🔢 ✂️ 📈 | [📖 View Guide](docs/61-separate-the-numbers.md) | [`separateNumbers.js`](Javascript/separateNumbers.js) |
+| 62 | **Funny String** | String / Symmetrical ASCII Differences | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 😄 🪞 🔢 | [📖 View Guide](docs/62-funny-string.md) | [`funnyString.js`](Javascript/funnyString.js) |
 
 ---
 
