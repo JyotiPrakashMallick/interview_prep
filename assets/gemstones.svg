@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161e31" />
+      <stop offset="100%" stop-color="#24304f" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 800; fill: #f8fafc; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .card-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #38bdf8; }
+    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #cbd5e1; font-weight: 600; }
+    .mono { font-family: 'Courier New', monospace; font-size: 13px; fill: #facc15; font-weight: bold; }
+  </style>
+
+  <rect width="920" height="420" rx="16" fill="url(#bgGrad)" />
+
+  <g transform="translate(40, 42)">
+    <text x="0" y="5" class="title">Gemstones: Bitmask Intersection Across Rocks</text>
+    <text x="0" y="25" class="subtitle">Encode each rock as a 26-bit mask &#x2022; Intersect all rocks with bitwise AND (&amp;) &#x2022; Count surviving 1-bits</text>
+  </g>
+
+  <!-- Left Card: Example Bitmask Intersection -->
+  <g transform="translate(40, 90)" filter="url(#shadow)">
+    <rect width="470" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">BITWISE AND INTERSECTION</text>
+    <text x="24" y="52" class="subtitle">arr = ["abcdde", "baccd", "eeabg"]</text>
+
+    <g transform="translate(24, 80)">
+      <text x="0" y="16" class="label" fill="#94a3b8">Header (g..a):</text>
+      <text x="155" y="16" class="mono" fill="#38bdf8" letter-spacing="3px">g f e d c b a</text>
+
+      <text x="0" y="50" class="label">Rock 1 ("abcdde"):</text>
+      <text x="155" y="50" class="mono" fill="#e2e8f0" letter-spacing="3px">0 0 1 1 1 1 1</text>
+
+      <text x="0" y="82" class="label">Rock 2 ("baccd"):</text>
+      <text x="155" y="82" class="mono" fill="#e2e8f0" letter-spacing="3px">0 0 0 1 1 1 1</text>
+
+      <text x="0" y="114" class="label">Rock 3 ("eeabg"):</text>
+      <text x="155" y="114" class="mono" fill="#e2e8f0" letter-spacing="3px">1 0 1 0 0 1 1</text>
+
+      <line x1="0" y1="130" x2="420" y2="130" stroke="#475569" stroke-width="1.5" />
+
+      <text x="0" y="156" class="label" fill="#34d399">Bitwise AND (&amp;):</text>
+      <text x="155" y="156" class="mono" fill="#34d399" letter-spacing="3px">0 0 0 0 0 1 1</text>
+    </g>
+
+    <g transform="translate(24, 232)">
+      <rect width="422" height="44" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2" />
+      <text x="14" y="27" class="mono">Surviving bits: 'a' and 'b' &#x2192; 2 gemstones</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Bitwise Operations -->
+  <g transform="translate(535, 90)" filter="url(#shadow)">
+    <rect width="345" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">O(1) SPACE BIT-TRICKS</text>
+    <text x="24" y="52" class="subtitle">Zero Sets, Maps, or extra arrays</text>
+
+    <g transform="translate(24, 75)">
+      <rect width="297" height="58" rx="8" fill="#0f172a" stroke="#38bdf8" />
+      <text x="14" y="20" class="label" fill="#38bdf8">1. Build Rock Mask:</text>
+      <text x="14" y="40" class="mono">mask |= 1 &lt;&lt; (charCode - 97)</text>
+    </g>
+
+    <g transform="translate(24, 144)">
+      <rect width="297" height="58" rx="8" fill="#0f172a" stroke="#a855f7" />
+      <text x="14" y="20" class="label" fill="#c084fc">2. Intersect &amp; Popcount:</text>
+      <text x="14" y="40" class="mono">common &amp;= mask; n &amp;= (n - 1)</text>
+    </g>
+
+    <g transform="translate(24, 214)">
+      <rect width="297" height="60" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <text x="14" y="20" class="label" fill="#34d399">3. Complexity (N rocks, len L):</text>
+      <text x="14" y="40" class="mono">Time: O(N &#xB7; L) &#x2022; Space: O(1)</text>
+    </g>
+  </g>
+</svg>

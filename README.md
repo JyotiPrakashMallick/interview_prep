@@ -82,6 +82,9 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 60 | **Weighted Uniform Strings** | String / Contiguous Run Weight Set | $\mathcal{O}(\|s\| + \|q\|)$ | $\mathcal{O}(\|s\| + \|q\|)$ | ⚖️ 🔤 🎯 | [📖 View Guide](docs/60-weighted-uniform-strings.md) | [`weightedUniformStrings.js`](Javascript/weightedUniformStrings.js) |
 | 61 | **Separate the Numbers** | String / Prefix Enumeration & BigInt | $\mathcal{O}(n^2)$ | $\mathcal{O}(n)$ | 🔢 ✂️ 📈 | [📖 View Guide](docs/61-separate-the-numbers.md) | [`separateNumbers.js`](Javascript/separateNumbers.js) |
 | 62 | **Funny String** | String / Symmetrical ASCII Differences | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 😄 🪞 🔢 | [📖 View Guide](docs/62-funny-string.md) | [`funnyString.js`](Javascript/funnyString.js) |
+| 63 | **Gemstones** | Bitmask / Set Intersection Across Strings | $\mathcal{O}(N \cdot L)$ | $\mathcal{O}(1)$ | 💎 🪨 ∩ | [📖 View Guide](docs/63-gemstones.md) | [`gemstones.js`](Javascript/gemstones.js) |
+| 64 | **Alternating Characters** | Greedy / Adjacent Duplicate Run Count | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🔁 ✂️ 🔤 | [📖 View Guide](docs/64-alternating-characters.md) | [`alternatingCharacters.js`](Javascript/alternatingCharacters.js) |
+| 65 | **Beautiful Binary String** | Greedy / Disjoint `"010"` Pattern Skip | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 0️⃣ 1️⃣ ✂️ | [📖 View Guide](docs/65-beautiful-binary-string.md) | [`beautifulBinaryString.js`](Javascript/beautifulBinaryString.js) |
 
 ---
 
