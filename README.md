@@ -85,6 +85,8 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 63 | **Gemstones** | Bitmask / Set Intersection Across Strings | $\mathcal{O}(N \cdot L)$ | $\mathcal{O}(1)$ | 💎 🪨 ∩ | [📖 View Guide](docs/63-gemstones.md) | [`gemstones.js`](Javascript/gemstones.js) |
 | 64 | **Alternating Characters** | Greedy / Adjacent Duplicate Run Count | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🔁 ✂️ 🔤 | [📖 View Guide](docs/64-alternating-characters.md) | [`alternatingCharacters.js`](Javascript/alternatingCharacters.js) |
 | 65 | **Beautiful Binary String** | Greedy / Disjoint `"010"` Pattern Skip | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 0️⃣ 1️⃣ ✂️ | [📖 View Guide](docs/65-beautiful-binary-string.md) | [`beautifulBinaryString.js`](Javascript/beautifulBinaryString.js) |
+| 66 | **The Love-Letter Mystery** | Two Pointers / Mirrored ASCII Reduction | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 💌 🪞 📉 | [📖 View Guide](docs/66-the-love-letter-mystery.md) | [`theLoveLetterMystery.js`](Javascript/theLoveLetterMystery.js) |
+| 67 | **Determining DNA Health** | Aho-Corasick / Euler Tour + Offline Fenwick | $\mathcal{O}(L \log L)$ | $\mathcal{O}(26 \cdot L)$ | 🧬 🌳 🌲 | [📖 View Guide](docs/67-determining-dna-health.md) | [`determiningDnaHealth.js`](Javascript/determiningDnaHealth.js) |
 
 ---
 

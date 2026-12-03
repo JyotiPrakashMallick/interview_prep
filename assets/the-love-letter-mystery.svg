@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161e31" />
+      <stop offset="100%" stop-color="#24304f" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 800; fill: #f8fafc; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .card-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #38bdf8; }
+    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #cbd5e1; font-weight: 600; }
+    .mono { font-family: 'Courier New', monospace; font-size: 13px; fill: #facc15; font-weight: bold; }
+    .char-box { font-family: 'Courier New', monospace; font-size: 16px; font-weight: bold; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <rect width="920" height="420" rx="16" fill="url(#bgGrad)" />
+
+  <g transform="translate(40, 42)">
+    <text x="0" y="5" class="title">The Love-Letter Mystery: Mirrored Pair Reduction</text>
+    <text x="0" y="25" class="subtitle">Only decrements allowed &#x2022; Reduce larger char to smaller char in each mirrored pair (left, right)</text>
+  </g>
+
+  <!-- Left Card: Example Trace -->
+  <g transform="translate(40, 90)" filter="url(#shadow)">
+    <rect width="470" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">MIRRORED PAIR MATCHING: s = "abcd"</text>
+    <text x="24" y="52" class="subtitle">Each pair (i, n - 1 - i) costs |s[i] - s[n - 1 - i]| steps</text>
+
+    <!-- Character tiles -->
+    <g transform="translate(40, 82)">
+      <rect x="0" y="0" width="52" height="40" rx="6" fill="#3b82f6" />
+      <text x="26" y="20" class="char-box">'a' (97)</text>
+
+      <rect x="64" y="0" width="52" height="40" rx="6" fill="#8b5cf6" />
+      <text x="90" y="20" class="char-box">'b' (98)</text>
+
+      <rect x="128" y="0" width="52" height="40" rx="6" fill="#8b5cf6" />
+      <text x="154" y="20" class="char-box">'c' (99)</text>
+
+      <rect x="192" y="0" width="52" height="40" rx="6" fill="#3b82f6" />
+      <text x="218" y="20" class="char-box">'d' (100)</text>
+
+      <!-- Pair arcs / lines -->
+      <path d="M 26 44 L 26 62 L 218 62 L 218 44" fill="none" stroke="#38bdf8" stroke-width="2" />
+      <text x="122" y="78" class="mono" fill="#38bdf8" text-anchor="middle">|97 - 100| = 3 ('d' &#x2192; 'a')</text>
+
+      <path d="M 90 44 L 90 96 L 154 96 L 154 44" fill="none" stroke="#c084fc" stroke-width="2" />
+      <text x="122" y="114" class="mono" fill="#c084fc" text-anchor="middle">|98 - 99| = 1 ('c' &#x2192; 'b')</text>
+    </g>
+
+    <g transform="translate(24, 232)">
+      <rect width="422" height="44" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2" />
+      <text x="14" y="27" class="mono">Total ops = 3 + 1 = 4 &#x2192; Palindrome: "abba"</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Two Pointers & Complexity -->
+  <g transform="translate(535, 90)" filter="url(#shadow)">
+    <rect width="345" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">TWO-POINTER FORMULA</text>
+    <text x="24" y="52" class="subtitle">Independent mirrored pairs</text>
+
+    <g transform="translate(24, 75)">
+      <rect width="297" height="60" rx="8" fill="#0f172a" stroke="#38bdf8" />
+      <text x="14" y="22" class="label" fill="#38bdf8">1. Optimal Target per Pair:</text>
+      <text x="14" y="42" class="mono">target = min(s[left], s[right])</text>
+    </g>
+
+    <g transform="translate(24, 146)">
+      <rect width="297" height="60" rx="8" fill="#0f172a" stroke="#a855f7" />
+      <text x="14" y="22" class="label" fill="#c084fc">2. Pair Cost:</text>
+      <text x="14" y="42" class="mono">ops += |code(left) - code(right)|</text>
+    </g>
+
+    <g transform="translate(24, 218)">
+      <rect width="297" height="56" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <text x="14" y="20" class="label" fill="#34d399">3. Complexity:</text>
+      <text x="14" y="40" class="mono">Time: O(n) &#x2022; Space: O(1)</text>
+    </g>
+  </g>
+</svg>

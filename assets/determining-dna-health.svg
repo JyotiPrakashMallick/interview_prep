@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161e31" />
+      <stop offset="100%" stop-color="#24304f" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 800; fill: #f8fafc; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .card-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #38bdf8; }
+    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #cbd5e1; font-weight: 600; }
+    .mono { font-family: 'Courier New', monospace; font-size: 13px; fill: #facc15; font-weight: bold; }
+    .node { font-family: 'Courier New', monospace; font-size: 14px; font-weight: bold; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <rect width="920" height="420" rx="16" fill="url(#bgGrad)" />
+
+  <g transform="translate(40, 42)">
+    <text x="0" y="5" class="title">Determining DNA Health: Aho-Corasick + Offline Fenwick Sweep</text>
+    <text x="0" y="25" class="subtitle">Multi-pattern automaton &#x2022; Failure tree Euler Tour [tin, tout] &#x2022; Prefix-split [first, last] sweep with BigInt64Array</text>
+  </g>
+
+  <!-- Left Card: Aho-Corasick + Failure Tree -->
+  <g transform="translate(40, 90)" filter="url(#shadow)">
+    <rect width="460" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">1. AHO-CORASICK &amp; FAILURE SUBTREE</text>
+    <text x="24" y="52" class="subtitle">genes = [a, b, c, aa, d, b], health = [1, 2, 3, 4, 5, 6]</text>
+
+    <!-- Simple Trie Diagram -->
+    <g transform="translate(40, 78)">
+      <!-- Root -->
+      <circle cx="190" cy="18" r="16" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="190" y="18" class="node">0</text>
+
+      <!-- Edges from root -->
+      <line x1="176" y1="26" x2="65" y2="75" stroke="#64748b" stroke-width="1.5" />
+      <line x1="184" y1="33" x2="145" y2="75" stroke="#64748b" stroke-width="1.5" />
+      <line x1="196" y1="33" x2="235" y2="75" stroke="#64748b" stroke-width="1.5" />
+      <line x1="204" y1="26" x2="315" y2="75" stroke="#64748b" stroke-width="1.5" />
+
+      <!-- Node a -->
+      <circle cx="65" cy="85" r="16" fill="#3b82f6" />
+      <text x="65" y="85" class="node">a</text>
+      <!-- Edge a -> aa -->
+      <line x1="65" y1="101" x2="65" y2="140" stroke="#64748b" stroke-width="1.5" />
+      <circle cx="65" cy="152" r="16" fill="#8b5cf6" />
+      <text x="65" y="152" class="node">aa</text>
+      <!-- Fail link aa -> a -->
+      <path d="M 81 146 Q 112 118 81 91" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4 3" />
+      <text x="108" y="122" class="label" fill="#facc15">fail</text>
+
+      <!-- Nodes b, c, d -->
+      <circle cx="145" cy="85" r="16" fill="#10b981" />
+      <text x="145" y="85" class="node">b</text>
+      <circle cx="235" cy="85" r="16" fill="#10b981" />
+      <text x="235" y="85" class="node">c</text>
+      <circle cx="315" cy="85" r="16" fill="#10b981" />
+      <text x="315" y="85" class="node">d</text>
+    </g>
+
+    <g transform="translate(24, 238)">
+      <rect width="412" height="40" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="14" y="24" class="mono">Gene i adds +h[i] to subtree [tin[u], tout[u]]</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Offline Sweep & Complexity -->
+  <g transform="translate(525, 90)" filter="url(#shadow)">
+    <rect width="355" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">2. OFFLINE PREFIX SWEEP</text>
+    <text x="24" y="52" class="subtitle">Avoids O(n) dictLink chain blowup on "aaa..."</text>
+
+    <g transform="translate(24, 75)">
+      <rect width="307" height="58" rx="8" fill="#0f172a" stroke="#38bdf8" />
+      <text x="14" y="20" class="label" fill="#38bdf8">1. Split [first, last] Queries:</text>
+      <text x="14" y="40" class="mono">ans = prefix(last) - prefix(first - 1)</text>
+    </g>
+
+    <g transform="translate(24, 144)">
+      <rect width="307" height="58" rx="8" fill="#0f172a" stroke="#a855f7" />
+      <text x="14" y="20" class="label" fill="#c084fc">2. Sweep i = 0 .. n-1 with BIT:</text>
+      <text x="14" y="40" class="mono">RangeAdd(tin[u], tout[u], +h[i])</text>
+    </g>
+
+    <g transform="translate(24, 214)">
+      <rect width="307" height="60" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <text x="14" y="20" class="label" fill="#34d399">3. Evaluate Strand &amp; Precision:</text>
+      <text x="14" y="40" class="mono">O((&#x2211;|g| + &#x2211;|d|) log M) &#x2022; BigInt64Array</text>
+    </g>
+  </g>
+</svg>
