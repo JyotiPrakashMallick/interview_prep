@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161e31" />
+      <stop offset="100%" stop-color="#24304f" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 800; fill: #f8fafc; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .card-title { font-family: system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #38bdf8; }
+    .label { font-family: system-ui, -apple-system, sans-serif; font-size: 12px; fill: #cbd5e1; font-weight: 600; }
+    .mono { font-family: 'Courier New', monospace; font-size: 13px; fill: #facc15; font-weight: bold; }
+    .char-box { font-family: 'Courier New', monospace; font-size: 16px; font-weight: bold; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <rect width="920" height="420" rx="16" fill="url(#bgGrad)" />
+
+  <g transform="translate(40, 42)">
+    <text x="0" y="5" class="title">Palindrome Index: Two-Pointer First-Mismatch Branching</text>
+    <text x="0" y="25" class="subtitle">Scan inward until s[left] &#x2260; s[right] &#x2022; Only two candidates exist: skip left OR skip right &#x2022; Verify substring in O(n)</text>
+  </g>
+
+  <!-- Left Card: Example Trace -->
+  <g transform="translate(40, 90)" filter="url(#shadow)">
+    <rect width="470" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">FIRST MISMATCH BRANCHING: s = "bcbc"</text>
+    <text x="24" y="52" class="subtitle">Mismatch at left = 0 ('b') vs right = 3 ('c')</text>
+
+    <!-- String boxes -->
+    <g transform="translate(40, 78)">
+      <rect x="0" y="0" width="44" height="38" rx="6" fill="#f43f5e" />
+      <text x="22" y="19" class="char-box">b</text>
+      <text x="22" y="52" class="label" fill="#f87171" text-anchor="middle">0 (L)</text>
+
+      <rect x="54" y="0" width="44" height="38" rx="6" fill="#334155" />
+      <text x="76" y="19" class="char-box">c</text>
+      <text x="76" y="52" class="label" fill="#94a3b8" text-anchor="middle">1</text>
+
+      <rect x="108" y="0" width="44" height="38" rx="6" fill="#334155" />
+      <text x="130" y="19" class="char-box">b</text>
+      <text x="130" y="52" class="label" fill="#94a3b8" text-anchor="middle">2</text>
+
+      <rect x="162" y="0" width="44" height="38" rx="6" fill="#f43f5e" />
+      <text x="184" y="19" class="char-box">c</text>
+      <text x="184" y="52" class="label" fill="#f87171" text-anchor="middle">3 (R)</text>
+    </g>
+
+    <g transform="translate(24, 162)">
+      <text x="0" y="14" class="label" fill="#34d399">Option A — Skip left (0):  <tspan class="mono" fill="#34d399">s[1..3] = "cbc" &#x2192; Palindrome! &#x2714;</tspan></text>
+      <text x="0" y="40" class="label" fill="#38bdf8">Option B — Skip right (3): <tspan class="mono" fill="#38bdf8">s[0..2] = "bcb" &#x2192; Palindrome! &#x2714;</tspan></text>
+    </g>
+
+    <g transform="translate(24, 232)">
+      <rect width="422" height="44" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2" />
+      <text x="14" y="27" class="mono">Returns index 0 (or 3); already palindrome &#x2192; -1</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Algorithm Invariant -->
+  <g transform="translate(535, 90)" filter="url(#shadow)">
+    <rect width="345" height="295" rx="12" fill="url(#cardGrad)" stroke="#475569" stroke-width="1.5" />
+    <text x="24" y="32" class="card-title">WHY O(n) TIME &amp; O(1) SPACE</text>
+    <text x="24" y="52" class="subtitle">At most two inner checks</text>
+
+    <g transform="translate(24, 75)">
+      <rect width="297" height="60" rx="8" fill="#0f172a" stroke="#38bdf8" />
+      <text x="14" y="22" class="label" fill="#38bdf8">1. No Mismatches Found:</text>
+      <text x="14" y="42" class="mono">Already a palindrome &#x2192; return -1</text>
+    </g>
+
+    <g transform="translate(24, 146)">
+      <rect width="297" height="60" rx="8" fill="#0f172a" stroke="#a855f7" />
+      <text x="14" y="22" class="label" fill="#c084fc">2. First Mismatch (L, R):</text>
+      <text x="14" y="42" class="mono">isPal(L+1, R) ? L : isPal(L, R-1) ? R : -1</text>
+    </g>
+
+    <g transform="translate(24, 218)">
+      <rect width="297" height="56" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <text x="14" y="20" class="label" fill="#34d399">3. Complexity (n &#x2264; 10&#x2075; + 5):</text>
+      <text x="14" y="40" class="mono">Time: O(n) &#x2022; Space: O(1)</text>
+    </g>
+  </g>
+</svg>

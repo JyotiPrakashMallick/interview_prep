@@ -87,6 +87,8 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 65 | **Beautiful Binary String** | Greedy / Disjoint `"010"` Pattern Skip | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 0️⃣ 1️⃣ ✂️ | [📖 View Guide](docs/65-beautiful-binary-string.md) | [`beautifulBinaryString.js`](Javascript/beautifulBinaryString.js) |
 | 66 | **The Love-Letter Mystery** | Two Pointers / Mirrored ASCII Reduction | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 💌 🪞 📉 | [📖 View Guide](docs/66-the-love-letter-mystery.md) | [`theLoveLetterMystery.js`](Javascript/theLoveLetterMystery.js) |
 | 67 | **Determining DNA Health** | Aho-Corasick / Euler Tour + Offline Fenwick | $\mathcal{O}(L \log L)$ | $\mathcal{O}(26 \cdot L)$ | 🧬 🌳 🌲 | [📖 View Guide](docs/67-determining-dna-health.md) | [`determiningDnaHealth.js`](Javascript/determiningDnaHealth.js) |
+| 68 | **Palindrome Index** | Two Pointers / First-Mismatch Branching | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🪞 ✂️ 🔢 | [📖 View Guide](docs/68-palindrome-index.md) | [`palindromeIndex.js`](Javascript/palindromeIndex.js) |
+| 69 | **Anagram** | Frequency Array / Split-Half Cancellation | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🔀 🔤 📊 | [📖 View Guide](docs/69-anagram.md) | [`anagram.js`](Javascript/anagram.js) |
 
 ---
 
