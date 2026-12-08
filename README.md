@@ -91,7 +91,8 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 69 | **Anagram** | Frequency Array / Split-Half Cancellation | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🔀 🔤 📊 | [📖 View Guide](docs/69-anagram.md) | [`anagram.js`](Javascript/anagram.js) |
 | 70 | **Making Anagrams** | Frequency Array / Symmetric Difference | $\mathcal{O}(\|s_1\| + \|s_2\|)$ | $\mathcal{O}(1)$ | ✂️ 🔤 ⚖️ | [📖 View Guide](docs/70-making-anagrams.md) | [`makingAnagrams.js`](Javascript/makingAnagrams.js) |
 | 71 | **Game of Thrones - I** | Bitmask / XOR Parity Palindrome Check | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 👑 🪞 ⊕ | [📖 View Guide](docs/71-game-of-thrones.md) | [`gameOfThrones.js`](Javascript/gameOfThrones.js) |
-| 70 | **Making Anagrams** | Frequency Array / Absolute Difference Sum | $\mathcal{O}(|s1| + |s2|)$ | $\mathcal{O}(1)$ | 🔤 🧮 🗑️ | [📖 View Guide](docs/70-making-anagrams.md) | [`makingAnagrams.js`](Javascript/makingAnagrams.js) |
+| 72 | **Two Strings** | Bitmask / 1-Character Substring Overlap | $\mathcal{O}(\|s_1\| + \|s_2\|)$ | $\mathcal{O}(1)$ | 🔤 🤝 🔍 | [📖 View Guide](docs/72-two-strings.md) | [`twoStrings.js`](Javascript/twoStrings.js) |
+| 73 | **String Construction** | Bitmask / Distinct Character Cost | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🏗️ 🔤 💵 | [📖 View Guide](docs/73-string-construction.md) | [`stringConstruction.js`](Javascript/stringConstruction.js) |
 
 ---
 
