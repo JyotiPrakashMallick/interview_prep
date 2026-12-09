@@ -93,6 +93,8 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 71 | **Game of Thrones - I** | Bitmask / XOR Parity Palindrome Check | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 👑 🪞 ⊕ | [📖 View Guide](docs/71-game-of-thrones.md) | [`gameOfThrones.js`](Javascript/gameOfThrones.js) |
 | 72 | **Two Strings** | Bitmask / 1-Character Substring Overlap | $\mathcal{O}(\|s_1\| + \|s_2\|)$ | $\mathcal{O}(1)$ | 🔤 🤝 🔍 | [📖 View Guide](docs/72-two-strings.md) | [`twoStrings.js`](Javascript/twoStrings.js) |
 | 73 | **String Construction** | Bitmask / Distinct Character Cost | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🏗️ 🔤 💵 | [📖 View Guide](docs/73-string-construction.md) | [`stringConstruction.js`](Javascript/stringConstruction.js) |
+| 74 | **Sherlock and the Valid String** | Frequency Map / Frequency-of-Frequencies | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🕵️ 📊 ✂️ | [📖 View Guide](docs/74-sherlock-and-valid-string.md) | [`sherlockAndValidString.js`](Javascript/sherlockAndValidString.js) |
+| 75 | **Highest Value Palindrome** | Greedy / Two-Pass Palindrome Upgrade | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ | 9️⃣ 🪞 💰 | [📖 View Guide](docs/75-highest-value-palindrome.md) | [`highestValuePalindrome.js`](Javascript/highestValuePalindrome.js) |
 
 ---
 
