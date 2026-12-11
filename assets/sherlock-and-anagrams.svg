@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161e31" />
+      <stop offset="100%" stop-color="#24304f" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+  <style>
+    .title { font: 800 22px system-ui, sans-serif; fill: #f8fafc; }
+    .subtitle { font: 13px system-ui, sans-serif; fill: #94a3b8; }
+    .heading { font: 700 15px system-ui, sans-serif; fill: #38bdf8; }
+    .label { font: 600 13px system-ui, sans-serif; fill: #cbd5e1; }
+    .mono { font: bold 14px 'Courier New', monospace; fill: #facc15; }
+    .char { font: bold 18px 'Courier New', monospace; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <rect width="920" height="440" rx="16" fill="url(#bg)" />
+  <text x="40" y="48" class="title">Sherlock and Anagrams: Match Substring Frequency Signatures</text>
+  <text x="40" y="73" class="subtitle">Substrings with the same letter counts are anagrams, regardless of character order.</text>
+
+  <g transform="translate(40 100)" filter="url(#shadow)">
+    <rect width="400" height="300" rx="14" fill="url(#card)" stroke="#475569" />
+    <text x="24" y="34" class="heading">EXAMPLE STRING: "abba"</text>
+    <text x="24" y="61" class="label">Each substring is identified by its positions:</text>
+    <g transform="translate(24 82)">
+      <rect width="50" height="48" rx="8" fill="#3b82f6"/><text x="25" y="24" class="char">a</text>
+      <rect x="58" width="50" height="48" rx="8" fill="#10b981"/><text x="83" y="24" class="char">b</text>
+      <rect x="116" width="50" height="48" rx="8" fill="#10b981"/><text x="141" y="24" class="char">b</text>
+      <rect x="174" width="50" height="48" rx="8" fill="#3b82f6"/><text x="199" y="24" class="char">a</text>
+      <text x="25" y="70" class="label" text-anchor="middle">1</text><text x="83" y="70" class="label" text-anchor="middle">2</text>
+      <text x="141" y="70" class="label" text-anchor="middle">3</text><text x="199" y="70" class="label" text-anchor="middle">4</text>
+    </g>
+    <text x="24" y="190" class="mono">[a] = [a]     signature: (a:1)</text>
+    <text x="24" y="218" class="mono">[b] = [b]     signature: (b:1)</text>
+    <text x="24" y="246" class="mono">[ab] = [ba]   signature: (a:1, b:1)</text>
+    <text x="24" y="276" class="label">Four unordered anagrammatic pairs total</text>
+  </g>
+
+  <g transform="translate(465 100)" filter="url(#shadow)">
+    <rect width="415" height="300" rx="14" fill="url(#card)" stroke="#475569" />
+    <text x="24" y="34" class="heading">COUNT AS SUBSTRINGS ARE VISITED</text>
+    <g transform="translate(24 58)">
+      <rect width="367" height="56" rx="9" fill="#0f172a" stroke="#38bdf8" />
+      <text x="16" y="23" class="label">1. Extend each start position</text>
+      <text x="16" y="43" class="mono">Update a 26-letter frequency vector</text>
+    </g>
+    <g transform="translate(24 126)">
+      <rect width="367" height="56" rx="9" fill="#0f172a" stroke="#a855f7" />
+      <text x="16" y="23" class="label">2. Use the vector as a map key</text>
+      <text x="16" y="43" class="mono">Same counts means same anagram group</text>
+    </g>
+    <g transform="translate(24 194)">
+      <rect width="367" height="70" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+      <text x="16" y="25" class="label">3. Add prior matches to the answer</text>
+      <text x="16" y="49" class="mono">pairs += seen(signature)</text>
+    </g>
+    <text x="24" y="286" class="label">Time: O(n²)  •  Space: O(n²)</text>
+  </g>
+</svg>

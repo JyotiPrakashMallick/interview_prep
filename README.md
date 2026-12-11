@@ -95,6 +95,8 @@ Click on any problem name below to open its dedicated documentation page with ca
 | 73 | **String Construction** | Bitmask / Distinct Character Cost | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🏗️ 🔤 💵 | [📖 View Guide](docs/73-string-construction.md) | [`stringConstruction.js`](Javascript/stringConstruction.js) |
 | 74 | **Sherlock and the Valid String** | Frequency Map / Frequency-of-Frequencies | $\mathcal{O}(n)$ | $\mathcal{O}(1)$ | 🕵️ 📊 ✂️ | [📖 View Guide](docs/74-sherlock-and-valid-string.md) | [`sherlockAndValidString.js`](Javascript/sherlockAndValidString.js) |
 | 75 | **Highest Value Palindrome** | Greedy / Two-Pass Palindrome Upgrade | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ | 9️⃣ 🪞 💰 | [📖 View Guide](docs/75-highest-value-palindrome.md) | [`highestValuePalindrome.js`](Javascript/highestValuePalindrome.js) |
+| 76 | **Sherlock and Anagrams** | Hash Map / Substring Frequency Signatures | $\mathcal{O}(n^2)$ | $\mathcal{O}(n^2)$ | 🔤 🧮 📊 | [📖 View Guide](docs/77-sherlock-and-anagrams.md) | [`sherlockAndAnagrams.js`](Javascript/sherlockAndAnagrams.js) |
+| 77 | **Common Child** | Dynamic Programming / Longest Common Subsequence | $\mathcal{O}(|s_1| \cdot |s_2|)$ | $\mathcal{O}(\min(|s_1|, |s_2|))$ | 👶 🔤 📈 | [📖 View Guide](docs/78-common-child.md) | [`commonChild.js`](Javascript/commonChild.js) |
 
 ---
 
